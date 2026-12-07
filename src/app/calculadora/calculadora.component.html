@@ -1,0 +1,81 @@
+<main class="calculadora" aria-labelledby="titulo-calculadora">
+  <header class="encabezado">
+    <p class="etiqueta">CÁLCULO RÁPIDO</p>
+    <h1 id="titulo-calculadora">Calculadora</h1>
+  </header>
+
+  <section class="pantalla-contenedor" aria-label="Pantalla de la calculadora">
+    <p class="etiqueta-pantalla">Resultado</p>
+    <output class="pantalla" aria-live="polite" aria-atomic="true">
+      {{ pantalla() }}
+    </output>
+    @if (mensajeError()) {
+      <p class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+    }
+  </section>
+
+  <div class="teclado" aria-label="Teclado de la calculadora">
+    <button type="button" class="tecla" (click)="agregarDigito('7')">7</button>
+    <button type="button" class="tecla" (click)="agregarDigito('8')">8</button>
+    <button type="button" class="tecla" (click)="agregarDigito('9')">9</button>
+    <button
+      type="button"
+      class="tecla tecla-operacion"
+      aria-label="Dividir"
+      (click)="seleccionarOperacion('÷')"
+    >
+      ÷
+    </button>
+
+    <button type="button" class="tecla" (click)="agregarDigito('4')">4</button>
+    <button type="button" class="tecla" (click)="agregarDigito('5')">5</button>
+    <button type="button" class="tecla" (click)="agregarDigito('6')">6</button>
+    <button
+      type="button"
+      class="tecla tecla-operacion"
+      aria-label="Multiplicar"
+      (click)="seleccionarOperacion('×')"
+    >
+      ×
+    </button>
+
+    <button type="button" class="tecla" (click)="agregarDigito('1')">1</button>
+    <button type="button" class="tecla" (click)="agregarDigito('2')">2</button>
+    <button type="button" class="tecla" (click)="agregarDigito('3')">3</button>
+    <button
+      type="button"
+      class="tecla tecla-operacion"
+      aria-label="Restar"
+      (click)="seleccionarOperacion('-')"
+    >
+      −
+    </button>
+
+    <button type="button" class="tecla tecla-borrar" (click)="borrar()">C</button>
+    <button type="button" class="tecla" (click)="agregarDigito('0')">0</button>
+    <button
+      type="button"
+      class="tecla"
+      aria-label="Punto decimal"
+      (click)="agregarDecimal()"
+    >
+      .
+    </button>
+    <button
+      type="button"
+      class="tecla tecla-operacion"
+      aria-label="Sumar"
+      (click)="seleccionarOperacion('+')"
+    >
+      +
+    </button>
+
+    <button
+      type="button"
+      class="tecla tecla-resultado"
+      (click)="calcularResultado()"
+    >
+      =
+    </button>
+  </div>
+</main>

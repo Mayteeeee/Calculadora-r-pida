@@ -1,0 +1,148 @@
+:host {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  color: #eef2ff;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgb(78 91 164 / 28%), transparent 38%),
+    #101322;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.calculadora {
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 1.5rem;
+  background: #1b2032;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
+}
+
+.encabezado {
+  margin-bottom: 1.5rem;
+}
+
+.etiqueta,
+.etiqueta-pantalla {
+  margin: 0;
+  color: #929bb6;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0.35rem 0 0;
+  font-size: 1.65rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.pantalla-contenedor {
+  min-height: 7.25rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 1rem;
+  background: #121625;
+  text-align: right;
+}
+
+.etiqueta-pantalla {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.pantalla {
+  display: block;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mensaje-error {
+  margin: 0.4rem 0 0;
+  color: #ff9a9a;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.tecla {
+  min-height: 3.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  color: #e9edfa;
+  background: #292f43;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+
+.tecla:hover {
+  border-color: rgb(255 255 255 / 16%);
+  background: #343b53;
+}
+
+.tecla:active {
+  transform: scale(0.96);
+}
+
+.tecla:focus-visible {
+  outline: 3px solid #a7b3ff;
+  outline-offset: 2px;
+}
+
+.tecla-operacion {
+  color: #c1caff;
+  background: #303957;
+}
+
+.tecla-borrar {
+  color: #ffb1b1;
+  background: #49313e;
+}
+
+.tecla-resultado {
+  grid-column: 1 / -1;
+  color: #11182a;
+  background: #aebaff;
+  font-size: 1.5rem;
+}
+
+.tecla-resultado:hover {
+  background: #c0c9ff;
+}
+
+@media (max-width: 380px) {
+  .calculadora {
+    padding: 1.1rem;
+  }
+
+  .tecla {
+    min-height: 3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tecla {
+    transition: none;
+  }
+}
